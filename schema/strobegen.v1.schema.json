@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://strobeai.local/schema/strobegen.v1.schema.json",
+  "title": "StrobeGen v1 task",
+  "type": "object",
+  "required": ["v", "task", "make", "model", "set", "refs", "prompt", "source", "out"],
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": "strobegen.v1"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "make": {
+      "type": "string",
+      "pattern": "^(image|video)\\.[a-z0-9_]+$"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "set": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "slot", "src"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slot": {
+            "type": "string",
+            "pattern": "^@[A-Za-z][A-Za-z0-9_]*[1-9][0-9]*$"
+          },
+          "src": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "out": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
